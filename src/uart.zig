@@ -2,16 +2,12 @@ const arch = @import("arch/atmega328p.zig");
 const gpio = @import("gpio.zig");
 const io = arch.IO;
 
-// TODO: This shit aint working fuck
+// TODO: This shit aint working
 pub fn init(comptime baud: comptime_int) void {
-    gpio.setPinMode(1, .OUT);
-
     io.UART.UCSR0A.modify(.{ .U2X0 = 1 });
 
-    io.UART.UCSR0C.modify(.{ .UPM0 = 0, .UCSZ0 = 0x3, .USBS0 = 0 });
-
     // Set baudrate
-    io.UART.UBRR0.* = (arch.CPU_FREQ / 4 / baud - 1) / 2;
+    io.UART.UBRR0.* = (arch.CPU_FREQ / (8 * baud)) - 1;
 
     // Enable transmitter!
     io.UART.UCSR0B.modify(.{ .TXEN0 = 1, .RXEN0 = 1 });

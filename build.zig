@@ -57,6 +57,9 @@ pub fn build(b: *std.Build) void {
         "-b19200",
         "-P/dev/ttyUSB0",
         "-Uflash:w:./zig-out/bin/output.hex:i",
+        "-Ulfuse:w:0xff:m",
+        "-Uhfuse:w:0xde:m",
+        "-Uefuse:w:0xfd:m",
     });
     upload.dependOn(&avrdude.step);
     avrdude.step.dependOn(&hex.step);
