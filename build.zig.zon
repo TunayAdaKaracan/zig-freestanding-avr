@@ -1,0 +1,11 @@
+.{
+    .name = .AVR_Zig,
+    .version = "0.0.0",
+    .fingerprint = 0x72b8467531840aa8,
+    .minimum_zig_version = "0.15.2",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
