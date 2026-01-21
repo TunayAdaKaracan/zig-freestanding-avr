@@ -4,11 +4,8 @@ const arch = @import("arch/atmega328p.zig");
 const uart = @import("uart.zig");
 const gpio = @import("gpio.zig");
 
-export fn _unhandled_vector() callconv(.avr_signal) void {
-    while (true) {
-        uart.write_ch('!');
-    }
-}
+// This is probably not fine
+export fn _unhandled_vector() callconv(.avr_signal) void {}
 comptime {
     asm (arch.setup.ISR(struct {}));
 }
@@ -29,12 +26,10 @@ export fn _main() callconv(.naked) void {
 
 export fn main() void {
     gpio.setPinMode(13, .OUT);
-    uart.init(115200);
 
     while (true) {
         gpio.togglePin(13);
         delay(1000000);
-        uart.write("Hello!\n");
     }
 }
 

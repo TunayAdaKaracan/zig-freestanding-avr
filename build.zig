@@ -14,7 +14,7 @@ pub fn build(b: *std.Build) void {
         .name = "AVR_Zig",
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/main.zig"),
-            .optimize = .ReleaseFast,
+            .optimize = .ReleaseSmall,
             .target = b.resolveTargetQuery(target),
             .strip = true,
         }),
@@ -57,9 +57,9 @@ pub fn build(b: *std.Build) void {
         "-b19200",
         "-P/dev/ttyUSB0",
         "-Uflash:w:./zig-out/bin/output.hex:i",
-        "-Ulfuse:w:0xff:m",
-        "-Uhfuse:w:0xde:m",
-        "-Uefuse:w:0xfd:m",
+        "-Ulfuse:w:0xFF:m",
+        "-Uhfuse:w:0xDE:m",
+        "-Uefuse:w:0xFD:m",
     });
     upload.dependOn(&avrdude.step);
     avrdude.step.dependOn(&hex.step);
