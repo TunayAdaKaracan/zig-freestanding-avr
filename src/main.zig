@@ -12,11 +12,13 @@ export fn _unhandled_vector() callconv(.naked) noreturn {
     }
 }
 comptime {
+    // TODO: See if LLVM handles register saving storing properly
     asm (arch.setup.ISR(struct {}));
 }
 
 export fn _main() callconv(.naked) void {
     // TODO: Fix magic RAMEND
+    // TODO: Hope that LLVM is smart enough to clear r1 after using
     asm volatile (
         \\ eor r1, r1 ; Set r1 to 0
         \\ ldi r16, 0x08
