@@ -11,8 +11,6 @@ pub const MODE = enum {
 
 // TODO: Fix this
 // Might be the worst code I ever had to write
-const std = @import("std");
-
 pub fn setPinMode(pin: u8, mode: MODE) void {
     const one: u8 = 1;
     const pin_mode = mode.getNumericalValue();
