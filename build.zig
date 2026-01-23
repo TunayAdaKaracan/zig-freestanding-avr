@@ -20,6 +20,9 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
+    // Is this even needed?
+    file.setLinkerScript(b.path("linker.ld"));
+
     const emit = b.option(bool, "emit-asm", "Emit compiled asm") orelse false;
 
     if (emit) {

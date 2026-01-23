@@ -1,3 +1,5 @@
+RAMEND = 0x8FFF;
+
 MEMORY
 {
     flash (rx) : ORIGIN = 0, LENGTH = 32K
@@ -9,13 +11,13 @@ SECTIONS
     .text :
     {
         KEEP(*(.vectors))
-
         *(.text*)
     } > flash
 
     .data :
     {
         __data_start = .;
+        // This shouldn't have to be here...
         *(.rodata*)
         *(.data*)
         __data_end = .;

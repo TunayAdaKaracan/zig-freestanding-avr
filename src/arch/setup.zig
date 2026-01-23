@@ -1,6 +1,15 @@
 const std = @import("std");
 const arch = @import("atmega328p.zig");
 
+pub inline fn set_stack_pointer() void {
+    asm volatile (
+        \\ ldi r16, hi8(RAMEND)
+        \\ out 62, r16  ; SPH
+        \\ ldi r16, lo8(RAMEND)
+        \\ out 61, r16  ; SPL
+    );
+}
+
 pub inline fn copy_data_to_ram() void {
     asm volatile (
         \\  ; load Z register with the address of the data in flash
