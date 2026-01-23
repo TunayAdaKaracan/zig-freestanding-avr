@@ -12,13 +12,12 @@ SECTIONS
     {
         KEEP(*(.vectors))
         *(.text*)
+        *(.rodata*)
     } > flash
 
     .data :
     {
         __data_start = .;
-        // This shouldn't have to be here...
-        *(.rodata*)
         *(.data*)
         __data_end = .;
     } > ram AT> flash

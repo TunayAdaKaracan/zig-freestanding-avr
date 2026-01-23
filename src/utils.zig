@@ -31,6 +31,10 @@ pub fn panic(comptime reason: ErrorReason) noreturn {
     }
 }
 
+pub inline fn assert(condition: bool) void {
+    if (condition) panic(.ASSERT);
+}
+
 // TODO: Timer driven delays
 pub fn delay(cycles: u32) void {
     var count: u32 = 0;

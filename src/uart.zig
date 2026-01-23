@@ -23,8 +23,9 @@ pub fn init(comptime high_speed: bool, comptime baud: comptime_int) void {
     io.UART.UCSR0B.modify(.{ .TXEN0 = 1, .RXEN0 = 1 });
 }
 
-pub fn write(data: []const u8) void {
-    for (data) |ch| {
+// Hacky hack cause Zig can't load slices from flash and tries to load them from memmory
+pub fn write(comptime data: []const u8) void {
+    inline for (data) |ch| {
         write_ch(ch);
     }
 }
