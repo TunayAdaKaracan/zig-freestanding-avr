@@ -4,9 +4,6 @@ const gpio = @import("gpio.zig");
 const utils = @import("utils.zig");
 const io = arch.IO;
 
-pub var is_tx_free: bool = true;
-
-// TODO: This shit aint working
 pub fn init(comptime high_speed: bool, comptime baud: comptime_int) void {
     const speed = if (high_speed) 8 else 16;
 
@@ -23,8 +20,14 @@ pub fn init(comptime high_speed: bool, comptime baud: comptime_int) void {
     io.UART.UCSR0B.modify(.{ .TXEN0 = 1, .RXEN0 = 1 });
 }
 
+pub fn write(data: []const u8) void {
+    for (data) |ch| {
+        write_ch(ch);
+    }
+}
+
 // Hacky hack cause Zig can't load slices from flash and tries to load them from memmory
-pub fn write(comptime data: []const u8) void {
+pub inline fn writeComp(comptime data: []const u8) void {
     inline for (data) |ch| {
         write_ch(ch);
     }

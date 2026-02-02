@@ -1,5 +1,3 @@
-RAMEND = 0x8FFF;
-
 MEMORY
 {
     flash (rx) : ORIGIN = 0, LENGTH = 32K
@@ -12,6 +10,8 @@ SECTIONS
     {
         KEEP(*(.vectors))
         *(.text*)
+
+        /* This keeps creating problems qwq */
         *(.rodata*)
     } > flash
 
@@ -30,4 +30,7 @@ SECTIONS
     } > ram
 
     __data_load_start = LOADADDR(.data);
+
 }
+
+PROVIDE(RAMEND = ORIGIN(ram) + LENGTH(ram) - 1);

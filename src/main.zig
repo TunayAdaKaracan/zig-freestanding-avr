@@ -36,6 +36,6 @@ export fn main() void {
     while (true) {
         gpio.togglePin(13);
         utils.delay(100000);
-        uart.write("Hello World!");
+        uart.writeComp("Hello World");
     }
 }
